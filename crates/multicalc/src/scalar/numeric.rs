@@ -57,6 +57,13 @@ pub trait Numeric:
     /// ```
     const MIN_POSITIVE: Self;
 
+    /// Default solver absolute/relative tolerance: `30 × EPSILON`.
+    const DEFAULT_SOLVER_TOL: Self;
+    /// Default bisection tolerance: `4 × EPSILON`.
+    const DEFAULT_BISECTION_TOL: Self;
+    /// Default Levenberg-Marquardt initial step-bound factor (`100`).
+    const DEFAULT_LM_STEPBOUND: Self;
+
     /// Converts from `f64`, narrowing if necessary. Used for table values and literals.
     fn from_f64(value: f64) -> Self;
     /// Converts from `u64`, e.g. an iteration count.
@@ -239,6 +246,9 @@ impl Numeric for f64 {
     const NEG_INFINITY: Self = f64::NEG_INFINITY;
     const MAX: Self = f64::MAX;
     const MIN_POSITIVE: Self = f64::MIN_POSITIVE;
+    const DEFAULT_SOLVER_TOL: Self = f64::EPSILON * 30.0;
+    const DEFAULT_BISECTION_TOL: Self = f64::EPSILON * 4.0;
+    const DEFAULT_LM_STEPBOUND: Self = 100.0;
 
     #[inline]
     fn from_f64(value: f64) -> Self {
@@ -373,6 +383,9 @@ impl Numeric for f32 {
     const NEG_INFINITY: Self = f32::NEG_INFINITY;
     const MAX: Self = f32::MAX;
     const MIN_POSITIVE: Self = f32::MIN_POSITIVE;
+    const DEFAULT_SOLVER_TOL: Self = f32::EPSILON * 30.0;
+    const DEFAULT_BISECTION_TOL: Self = f32::EPSILON * 4.0;
+    const DEFAULT_LM_STEPBOUND: Self = 100.0;
 
     #[inline]
     fn from_f64(value: f64) -> Self {

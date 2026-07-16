@@ -265,6 +265,24 @@ impl<T: Numeric> Numeric for HyperDual<T> {
         eps2: T::ZERO,
         eps1eps2: T::ZERO,
     };
+    const DEFAULT_SOLVER_TOL: Self = HyperDual {
+        real: T::DEFAULT_SOLVER_TOL,
+        eps1: T::ZERO,
+        eps2: T::ZERO,
+        eps1eps2: T::ZERO,
+    };
+    const DEFAULT_BISECTION_TOL: Self = HyperDual {
+        real: T::DEFAULT_BISECTION_TOL,
+        eps1: T::ZERO,
+        eps2: T::ZERO,
+        eps1eps2: T::ZERO,
+    };
+    const DEFAULT_LM_STEPBOUND: Self = HyperDual {
+        real: T::DEFAULT_LM_STEPBOUND,
+        eps1: T::ZERO,
+        eps2: T::ZERO,
+        eps1eps2: T::ZERO,
+    };
 
     #[inline]
     fn from_f64(value: f64) -> Self {

@@ -288,6 +288,9 @@ impl Numeric for Counted {
     const NEG_INFINITY: Self = Counted(f64::NEG_INFINITY);
     const MAX: Self = Counted(f64::MAX);
     const MIN_POSITIVE: Self = Counted(f64::MIN_POSITIVE);
+    const DEFAULT_SOLVER_TOL: Self = Counted(f64::DEFAULT_SOLVER_TOL);
+    const DEFAULT_BISECTION_TOL: Self = Counted(f64::DEFAULT_BISECTION_TOL);
+    const DEFAULT_LM_STEPBOUND: Self = Counted(f64::DEFAULT_LM_STEPBOUND);
 
     fn from_f64(value: f64) -> Self {
         Counted(value)

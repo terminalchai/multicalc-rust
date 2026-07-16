@@ -196,6 +196,18 @@ impl<T: Numeric> Numeric for Dual<T> {
         value: T::MIN_POSITIVE,
         deriv: T::ZERO,
     };
+    const DEFAULT_SOLVER_TOL: Self = Dual {
+        value: T::DEFAULT_SOLVER_TOL,
+        deriv: T::ZERO,
+    };
+    const DEFAULT_BISECTION_TOL: Self = Dual {
+        value: T::DEFAULT_BISECTION_TOL,
+        deriv: T::ZERO,
+    };
+    const DEFAULT_LM_STEPBOUND: Self = Dual {
+        value: T::DEFAULT_LM_STEPBOUND,
+        deriv: T::ZERO,
+    };
 
     #[inline]
     fn from_f64(value: f64) -> Self {

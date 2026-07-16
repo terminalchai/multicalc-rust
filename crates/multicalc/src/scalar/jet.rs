@@ -218,6 +218,9 @@ impl<T: Numeric, const N: usize> Numeric for Jet<T, N> {
     const NEG_INFINITY: Self = Self::constant(T::NEG_INFINITY);
     const MAX: Self = Self::constant(T::MAX);
     const MIN_POSITIVE: Self = Self::constant(T::MIN_POSITIVE);
+    const DEFAULT_SOLVER_TOL: Self = Self::constant(T::DEFAULT_SOLVER_TOL);
+    const DEFAULT_BISECTION_TOL: Self = Self::constant(T::DEFAULT_BISECTION_TOL);
+    const DEFAULT_LM_STEPBOUND: Self = Self::constant(T::DEFAULT_LM_STEPBOUND);
 
     #[inline]
     fn from_f64(value: f64) -> Self {
